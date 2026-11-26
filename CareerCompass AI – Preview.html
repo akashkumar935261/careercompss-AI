@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareerCompass AI – Preview</title>
+<style>
+:root{--bg:#0b1226;--card:#131c38;--bd:#27325e;--tx:#e9edf9;--mu:#a0abcc;--ac:#6d8bff;--vi:#a07bff;--ok:#3ecf8e;--wa:#f5b84b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0 0 8px;line-height:1.2}h1{font-size:28px}h2{font-size:20px}h3{font-size:16px}
+p{margin:0 0 10px}.mu{color:var(--mu)}.sm{font-size:13px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;overflow-x:auto;background:#0e1730;border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1 0 auto;background:none;border:0;color:var(--mu);padding:12px 14px;font:inherit;font-size:13px;cursor:pointer;border-top:2px solid transparent}
+nav button.on{color:var(--tx);border-top-color:var(--vi)}
+nav .brand{display:none}
+main{max-width:860px;margin:0 auto;padding:16px 16px 90px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.banner{background:#1a2250;border:1px solid var(--vi);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.hero{padding:22px 0 10px}.hero h1{font-size:32px;max-width:15em}
+button.cta,button.sec{font:inherit;border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid var(--ac)}
+button.cta{background:linear-gradient(90deg,var(--ac),var(--vi));color:#0b1226;font-weight:600;border:0}
+button.sec{background:none;color:var(--tx)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--wa);outline-offset:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.big{font-size:26px;font-weight:700}
+.row{display:grid;grid-template-columns:130px 1fr 78px;gap:10px;align-items:center;margin:9px 0}
+.track{position:relative;height:12px;background:#1e2850;border-radius:6px}
+.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--ac),var(--vi))}
+.fill.self{background:repeating-linear-gradient(45deg,#4c5f9f,#4c5f9f 6px,#3a4a82 6px,#3a4a82 12px)}
+.tgt{position:absolute;top:-4px;width:2px;height:20px;background:var(--wa)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);margin:2px 4px 2px 0}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.wa{color:var(--wa);border-color:var(--wa)}
+.opt{display:block;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--ac)}
+.q{margin-bottom:18px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.score{font-size:24px;font-weight:700;color:var(--vi)}
+select{background:#0e1730;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font:inherit}
+@media(min-width:820px){
+nav{top:0;bottom:auto;right:auto;width:200px;flex-direction:column;border-top:0;border-right:1px solid var(--bd);overflow:visible;padding:16px 0}
+nav button{text-align:left;border-top:0;border-left:3px solid transparent;padding:12px 18px}
+nav button.on{border-left-color:var(--vi)}
+nav .brand{display:block;padding:0 18px 14px;font-weight:700}
+main{margin-left:200px;max-width:none;padding:24px 32px 40px}main>*{max-width:820px}
+}
+@media(max-width:520px){.row{grid-template-columns:100px 1fr 62px}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .5s}}
+</style></head><body>
+<nav id="nav" aria-label="Main"></nav><main id="main"></main>
+<script>
+const L=["None","Beginner","Basic","Proficient","Advanced"];
+const S={python:"Python",sql:"SQL",statistics:"Statistics",math:"Math Foundations",data_analysis:"Data Analysis",data_viz:"Data Visualisation",ml:"ML Fundamentals",deploy:"Model Deployment",html:"HTML & CSS",js:"JavaScript",frameworks:"Web Frameworks",git:"Git",api:"API Design",db:"Databases",sysdesign:"System Design",testing:"Testing",linux:"Linux",net:"Networking",sec:"Security Fundamentals",threat:"Threat Analysis",crypto:"Cryptography",dsa:"Problem Solving & DSA"};
+const WHY={python:"Primary language for data, ML and backend work.",sql:"Needed to query data in almost every data/backend role.",statistics:"Lets you judge whether results are meaningful.",math:"Linear algebra and calculus underpin ML.",data_analysis:"Cleaning and exploring data comes before modelling.",data_viz:"Communicates findings to non-technical people.",ml:"Core algorithms, evaluation, overfitting.",deploy:"A model only helps once it is served.",html:"Foundation of every web interface.",js:"Makes pages interactive.",frameworks:"Structure real applications.",git:"Standard for collaboration and portfolios.",api:"Services talk through APIs.",db:"Persisting and modelling data.",sysdesign:"Reasoning about scale and trade-offs.",testing:"Keeps software correct as it changes.",linux:"Most servers and security tools run on it.",net:"You cannot defend traffic you do not understand.",sec:"Authentication, common vulnerabilities, least privilege.",threat:"Spotting and prioritising weaknesses.",crypto:"Hashing and encryption underpin secure systems.",dsa:"Algorithmic thinking helps every technical role."};
+const C={
+ai:{n:"AI/ML Engineer",int:["ai","machine learning","data","research","automation"],fld:["cse","ai","data science","mathematics"],sk:{python:[5,3],statistics:[5,3],math:[4,2],data_analysis:[4,3],ml:[5,3],deploy:[3,2],sql:[3,2],git:[2,2],dsa:[3,2]}},
+da:{n:"Data Analyst",int:["data","business","analytics","visualisation","statistics"],fld:["statistics","economics","business","mathematics"],sk:{sql:[5,3],data_analysis:[5,3],data_viz:[5,3],statistics:[4,3],python:[3,2],dsa:[2,2]}},
+web:{n:"Web Developer",int:["web","design","frontend","apps","ui"],fld:["cse","information technology","design"],sk:{html:[5,3],js:[5,3],frameworks:[4,2],git:[3,2],api:[3,2],testing:[2,2],db:[2,2]}},
+be:{n:"Backend Developer",int:["backend","systems","apis","databases","architecture"],fld:["cse","information technology","software engineering"],sk:{python:[4,3],db:[5,3],sql:[4,3],api:[5,3],sysdesign:[3,2],testing:[3,2],linux:[3,2],git:[3,2],sec:[3,2]}},
+cy:{n:"Cybersecurity Analyst",int:["security","hacking","networks","privacy","forensics"],fld:["cse","information technology","cybersecurity"],sk:{net:[5,3],linux:[5,3],sec:[5,3],threat:[4,2],crypto:[3,2],python:[3,2],dsa:[2,2]}}};
+const P={ai:["House Price Predictor","Estimate prices and compare against a simple baseline.","Intermediate","Python, pandas, scikit-learn"],da:["Sales Insights Dashboard","Show a store owner what sells and when.","Beginner","SQLite, pandas, Chart.js"],web:["Responsive Portfolio Site","Present your work on any screen size.","Beginner","HTML, CSS, vanilla JS"],be:["REST API with Authentication","Provide a secure API for a small service.","Advanced","Flask, SQLAlchemy, pytest"],cy:["Home Network Audit","Map devices and open ports on your own network.","Intermediate","Linux, nmap, Python"]};
+// [skill, difficulty, prompt, options, credits]
+const Q=[
+["py1","python",1,"What does len({1, 2, 2, 3}) return?",["4","3","2","Error"],[0,1,0,0]],
+["py2","python",2,"A function with def f(x, acc=[]) keeps data between calls. Best fix?",["Make acc global","Use acc=None and create a new list inside","Call f twice","Mutate a tuple default"],[0,1,0,0]],
+["sq1","sql",1,"Which clause filters rows AFTER GROUP BY?",["WHERE","ORDER BY","HAVING","LIMIT"],[0,0,1,0]],
+["sq2","sql",2,"Which join keeps all left-table rows even with no match?",["INNER JOIN","LEFT JOIN","CROSS JOIN","SELF JOIN"],[0,1,0,0]],
+["st1","statistics",1,"Which measure is least affected by outliers?",["Mean","Range","Median","Sum"],[0,0,1,0]],
+["st2","statistics",2,"Average order value jumped 40% in one week. First check?",["Check for outliers, data errors or a change in order mix","Compare with the same week in earlier periods","Report it as real growth","Delete that week"],[1,.5,0,0]]];
+const SELF={python:3,sql:2,statistics:2,ml:2,git:2,html:3,js:2,data_viz:1};
+const INT=["ai","data"],FIELD="cse (ai/ml)";
+let tab="home",sel="ai",ans={},done=false,hours=6,rm={},pj={};
+const $=s=>document.querySelector(s);
+function score(){const a={};for(const[id,s,d,,,c]of Q){const i=ans[id];if(i===undefined)continue;const x=a[s]||(a[s]={e:0,p:0,n:0});x.e+=d*c[i];x.p+=d;x.n++}
+const r={};for(const s in a){const x=a[s];if(x.n<2)r[s]={st:"insufficient",n:x.n};else{const q=x.e/x.p;r[s]={st:"assessed",n:x.n,ratio:q,lv:q>=.9?4:q>=.75?3:q>=.5?2:q>=.25?1:0}}}return r}
+function eff(s,r){return r[s]&&r[s].st=="assessed"?{l:r[s].lv,src:"assessed"}:SELF[s]!==undefined?{l:SELF[s],src:"self-reported"}:{l:null,src:"not assessed"}}
+function rec(){const r=score();return Object.keys(C).map(id=>{const c=C[id];let num=0,den=0,ok=[],dv=[],un=[];
+for(const s in c.sk){const[im,t]=c.sk[s],e=eff(s,r);den+=im;if(e.l===null){num+=im*.5;un.push(s)}else{num+=im*Math.min(e.l/t,1);(e.l>=t?ok:dv).push(s)}}
+const fit=num/den,hits=c.int.filter(k=>INT.some(i=>k.includes(i)||i.includes(k))),intr=Math.min(1,hits.length/2),goal=id=="ai"?1:0,bg=c.fld.some(f=>FIELD.includes(f))?1:.3;
+return{id,n:c.n,sc:(.55*fit+.2*intr+.15*goal+.1*bg)*100,parts:[["Skill fit (55%)",fit*55],["Interest (20%)",intr*20],["Goal (15%)",goal*15],["Background (10%)",bg*10]],ok,dv,un,hits}}).sort((a,b)=>b.sc-a.sc)}
+function gap(id){const r=score();return Object.entries(C[id].sk).map(([s,[im,t]])=>{const e=eff(s,r);let cat,eg;
+if(e.l===null){cat="Not yet demonstrated";eg=1}else if(e.l<t){cat="Needs improvement";eg=t-e.l}else if(e.src=="assessed"){cat="Strong";eg=0}else{cat="Not yet demonstrated";eg=.5}
+return{s,im,t,e,cat,eg,pr:im*eg}}).sort((a,b)=>b.pr-a.pr)}
+function items(){return gap(sel).filter(g=>g.pr>0).slice(0,5)}
+function pct(){const it=items();return it.length?Math.round(100*it.filter(g=>rm[sel+g.s]==2).length/it.length):0}
+const done_pj=()=>Object.keys(pj).filter(k=>pj[k]=="completed").length;
+const tag=(t,c="")=>`<span class="tag ${c}">${t}</span>`;
+function bars(id){return gap(id).map(g=>{const cur=g.e.l;return`<div class="row"><div class="sm">${S[g.s]}</div><div class="track" title="Target: ${L[g.t]}">${cur!==null?`<div class="fill ${g.e.src=="assessed"?"":"self"}" style="width:${cur/4*100}%"></div>`:""}<div class="tgt" style="left:${g.t/4*100}%"></div></div><div class="sm mu">${cur!==null?L[cur]:"Not assessed"}</div></div>`}).join("")+`<p class="sm mu">Solid bar = assessed. Striped = self-reported (unverified). Yellow marker = target level for ${C[id].n}. Empty = not assessed (unknown, not zero).</p>`}
+const V={
+home(){const it=items(),nx=it.find(g=>rm[sel+g.s]!=2),cr=gap(sel),w=cr.filter(g=>g.im>=4&&g.cat=="Needs improvement").length;
+const crit=[["Assessment taken",done],["No high-importance skill below target",done&&w==0],["Roadmap at least 50% done",pct()>=50],["One project completed",done_pj()>0]];
+return`<div class="hero"><h1>Know your skills. Find your path. Build your future.</h1><p class="mu">CareerCompass AI shows where you stand, what to learn for your target role, and what to do next. No guesswork, and every score is explained.</p><button class="cta" onclick="go('assess')">Start career assessment</button></div>
+<div class="banner">Preview with sample data. This is the front-end only; the Flask backend and database are not running here, so progress resets on reload.</div>
+<div class="grid"><div class="card"><div class="sm mu">Target career</div><div class="big">${C[sel].n}</div></div><div class="card"><div class="sm mu">Roadmap done</div><div class="big">${pct()}%</div></div><div class="card"><div class="sm mu">Projects completed</div><div class="big">${done_pj()}</div></div><div class="card"><div class="sm mu">Weekly target</div><div class="big">${hours} hrs</div></div></div>
+<div class="card"><h3>Next recommended action</h3><p>${nx?`Work on ${S[nx.s]}: ${WHY[nx.s]}`:"Pick a project to build for your portfolio."}</p><button class="sec" onclick="go('roadmap')">Open roadmap</button></div>
+<div class="card"><h3>Career readiness criteria</h3>${crit.map(c=>`<div>${c[1]?"✅":"⬜"} ${c[0]}</div>`).join("")}<p class="sm mu" style="margin-top:8px">${crit.filter(c=>c[1]).length} of 4 criteria met. These are progress signals, not a guarantee of employability.</p></div>`},
+assess(){const r=score();return`<h2>Skill assessment</h2><p class="mu">Six sample questions covering Python, SQL and Statistics. Skipped questions are not counted. A skill needs at least 2 answers to get a level.</p>`+
+Q.map(([id,s,d,p,o],n)=>`<div class="card q"><div class="sm mu">${S[s]} · difficulty ${d}</div><p><b>${n+1}. ${p}</b></p>${o.map((t,i)=>`<label class="opt"><input type="radio" name="${id}" ${ans[id]===i?"checked":""} onchange="ans['${id}']=${i}"> ${t}</label>`).join("")}</div>`).join("")+
+`<button class="cta" onclick="done=true;go('results')">See my results</button>`},
+results(){if(!done)return`<h2>Assessment results</h2><div class="card"><p>No results yet. Answer the questions first.</p><button class="cta" onclick="go('assess')">Go to assessment</button></div>`;
+const r=score(),k=Object.keys(r);return`<h2>Assessment results</h2><div class="card"><h3>How scores work</h3><p class="sm mu">Each question has a difficulty weight (1-3). Ratio = earned points / possible points. Level: ≥90% Advanced, ≥75% Proficient, ≥50% Basic, ≥25% Beginner, else None. Fewer than 2 answers means no level is assigned.</p></div>`+
+(k.length?k.map(s=>{const x=r[s];return`<div class="card"><div class="top"><h3>${S[s]}</h3>${x.st=="assessed"?tag(L[x.lv],"ok"):tag("Insufficient data","wa")}</div><p class="sm mu">${x.st=="assessed"?`${Math.round(x.ratio*100)}% across ${x.n} questions. Self-reported: ${SELF[s]!==undefined?L[SELF[s]]:"not provided"}.`:`Only ${x.n} question answered, so no level is assigned.`}</p></div>`}).join(""):`<div class="card"><p>You skipped every question, so nothing was assessed. Your self-reported levels are still used, but marked unverified.</p></div>`)+
+`<button class="cta" onclick="go('careers')">View career recommendations</button>`},
+careers(){return`<h2>Career recommendations</h2><div class="card sm mu">Rule-based weighted score on illustrative, hand-written career data. It suggests options to explore; it is not a validated prediction. Skills with no evidence score neutral, never as a weakness.</div>`+
+rec().map((c,i)=>`<div class="card"><div class="top"><div><h3>${i+1}. ${c.n}</h3>${c.ok.map(s=>tag(S[s],"ok")).join("")}${c.dv.map(s=>tag(S[s],"wa")).join("")}${c.un.map(s=>tag(S[s]+" (not assessed)")).join("")}</div><div class="score">${c.sc.toFixed(0)}</div></div>
+<p class="sm mu">${c.parts.map(p=>p[0]+": "+p[1].toFixed(1)).join(" · ")}</p><p class="sm">${c.ok.length?`Already at target: ${c.ok.map(s=>S[s]).join(", ")}. `:""}${c.hits.length?`Interest overlap: ${c.hits.join(", ")}. `:""}${c.dv.length?`To build: ${c.dv.map(s=>S[s]).join(", ")}.`:""}</p>
+<button class="${c.id==sel?"cta":"sec"}" onclick="sel='${c.id}';go('gap')">${c.id==sel?"Selected: see skill gap":"Choose this career"}</button></div>`).join("")},
+gap(){const g=gap(sel);const n=k=>g.filter(x=>x.cat==k).length;return`<h2>Skill gap: ${C[sel].n}</h2><div class="card">${bars(sel)}</div><div class="grid"><div class="card"><div class="big">${n("Strong")}</div><div class="sm mu">Strong</div></div><div class="card"><div class="big">${n("Needs improvement")}</div><div class="sm mu">Needs improvement</div></div><div class="card"><div class="big">${n("Not yet demonstrated")}</div><div class="sm mu">Not yet demonstrated</div></div></div>
+<div class="card"><h3>Learning priorities</h3><p class="sm mu">Priority = importance × gap. An unknown skill counts as a gap of 1 so you verify it first.</p>${g.filter(x=>x.pr>0).map(x=>`<p><b>${S[x.s]}</b> ${tag(x.cat,x.cat=="Needs improvement"?"wa":"")}<br><span class="sm mu">${WHY[x.s]}</span></p>`).join("")}</div><button class="cta" onclick="go('roadmap')">Generate my roadmap</button>`},
+roadmap(){const it=items();return`<h2>Roadmap: ${C[sel].n}</h2><div class="card"><div class="top"><div><div class="sm mu">Weekly time</div><select onchange="hours=+this.value;go('roadmap')">${[4,6,10,15].map(h=>`<option ${h==hours?"selected":""} value="${h}">${h} hours / week</option>`).join("")}</select></div><div class="score">${pct()}%</div></div><div class="track"><div class="fill" style="width:${pct()}%"></div></div></div>`+
+(it.length?it.map((g,i)=>{const k=sel+g.s,st=rm[k]||0,wk=Math.max(1,Math.round(g.eg*2*6/hours));return`<div class="card"><div class="top"><h3>Phase ${i+1}: ${S[g.s]}</h3>${tag(["Not started","In progress","Done"][st],st==2?"ok":st==1?"wa":"")}</div><p class="sm">Objective: reach ${L[g.t]} (target) ${g.e.l!==null?"from "+L[g.e.l]:"after checking your current level"}.</p><p class="sm mu">Estimated time: about ${wk} week${wk>1?"s":""} at ${hours} hrs/week. Estimate only. Completion: pass a re-assessment on this skill and apply it in a small task or project.${i?` Builds on: ${S[it[i-1].s]}.`:""}</p><button class="sec" onclick="rm['${k}']=((rm['${k}']||0)+1)%3;go('roadmap')">Update status</button></div>`}).join(""):`<div class="card">No gaps found for this career. Build a portfolio project.</div>`)},
+projects(){const[t,p,d,st]=P[sel],s=pj[sel]||"planned";return`<h2>Projects: ${C[sel].n}</h2><div class="card"><div class="top"><h3>${t}</h3>${tag(d)}</div><p>${p}</p><p class="sm mu">Suggested stack: ${st}. Skills practised: ${Object.keys(C[sel].sk).slice(0,4).map(k=>S[k]).join(", ")}.</p><select onchange="pj[sel]=this.value;go('projects')">${["planned","in_progress","completed"].map(v=>`<option ${v==s?"selected":""} value="${v}">${v.replace("_"," ")}</option>`).join("")}</select></div><div class="card"><h3>Portfolio</h3><p>${done_pj()?`${done_pj()} completed project: ${t}`:"No completed projects yet. Mark one as completed to see it here."}</p></div>`},
+profile(){return`<h2>Profile (sample student)</h2><div class="card"><p>Sample Student · B.Tech CSE (AI/ML), year 3</p><p class="sm mu">Interests: AI, data · Learning style: hands-on · Desired role: AI/ML Engineer</p><p class="sm mu">Self-reported: ${Object.entries(SELF).map(([s,l])=>S[s]+" "+L[l]).join(", ")}</p></div><div class="card"><h3>Target career</h3><select onchange="sel=this.value">${Object.keys(C).map(k=>`<option ${k==sel?"selected":""} value="${k}">${C[k].n}</option>`).join("")}</select></div>`}};
+const NAV=[["home","Dashboard"],["assess","Assessment"],["results","Results"],["careers","Careers"],["gap","Skill gap"],["roadmap","Roadmap"],["projects","Projects"],["profile","Profile"]];
+function go(t){tab=t;$("#nav").innerHTML=`<div class="brand">CareerCompass AI</div>`+NAV.map(([k,n])=>`<button class="${k==tab?"on":""}" onclick="go('${k}')">${n}</button>`).join("");$("#main").innerHTML=V[t]();scrollTo(0,0)}
+go("home");
+</script></body></html>
